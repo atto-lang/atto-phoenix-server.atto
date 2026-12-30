@@ -1,9 +1,9 @@
-# Oreslang LiveView v1 — independent reference slice
+# AttoLang LiveView v1 — independent reference slice
 
-**Status: host-tested reference code; NOT a native Oreslang WebSocket/LiveView implementation.**
+**Status: host-tested reference code; NOT a native AttoLang WebSocket/LiveView implementation.**
 
 This package starts a first-party LiveView design without importing Phoenix, Elixir,
-BEAM, or HTMX protocol semantics into the core Oreslang runtime. It contains:
+BEAM, or HTMX protocol semantics into the core AttoLang runtime. It contains:
 
 - `web/liveview.mjs`: browser WebSocket client, typed safe DOM tree/patch
   interpreter, reconnect and resync logic, bounded stop-and-wait event transport.
@@ -12,7 +12,7 @@ BEAM, or HTMX protocol semantics into the core Oreslang runtime. It contains:
 - `reference/htmx-bridge.mjs`: **separate** HTMX WebSocket OOB HTML encoder and
   safe form-message parser. HTMX does NOT understand native LiveView JSON frames.
 - `tests/liveview.test.mjs`, `tests/replay-wire-e2e.test.mjs`, and `tests/wire-fixtures.test.mjs`: offline and real-socket tests using Node built-ins and a minimal DOM
-  test double; real loopback WebSocket tests are included, but no Oreslang compiler or guest is executed.
+  test double; real loopback WebSocket tests are included, but no AttoLang compiler or guest is executed.
 - `docs/PROTOCOL.md` and `docs/NATIVE_INTEGRATION.md`: protocol contract, threat
   model, implementation sequence, and explicit release blockers.
 
@@ -43,7 +43,7 @@ results as `HOST_REFERENCE_ONLY`, not execution proof for Java, LLVM, Wasm, Forg
 The package now includes `reference/ws-wire.mjs` (bounded RFC 6455 frame parser),
 `reference/ws-gateway.mjs` (authenticated loopback-only HTTP upgrade and socket
 adapter), `reference/demo-server.mjs` (single-user local counter), and
-`web/demo-entry.mjs`. All are **Node host references**, not Oreslang runtime
+`web/demo-entry.mjs`. All are **Node host references**, not AttoLang runtime
 or browser automation evidence.
 
 ```sh
@@ -57,7 +57,7 @@ upgrade, validates exact Origin/Host, enforces per-view CSRF at join, has a
 bounded wire/message/session queue, and performs no external network requests.
 **It is deliberately not a production session service:** one process has a
 single demo principal, no persistent auth backing or durable idempotency, and
-no native Oreslang guest. It cannot be used as a TLS termination/server
+no native AttoLang guest. It cannot be used as a TLS termination/server
 replacement. To implement the native runtime, follow `docs/NATIVE_BOUNDARY.md`.
 
 ## E2E and transport hardening (2026-10-31)
@@ -83,7 +83,7 @@ node tests/browser-e2e.mjs
 
 Browser automation can be blocked by environment policy even if the Node socket
 E2E suite passes; do not report it as passing unless it actually executes.
-All reference tests remain **HOST_REFERENCE_ONLY**, not native Oreslang or five-
+All reference tests remain **HOST_REFERENCE_ONLY**, not native AttoLang or five-
 backend evidence. Keep the WebSocket runtime and trusted compiler approval gate
 blocked until separately verified.
 
@@ -130,7 +130,7 @@ add 26 checks for Ping/Pong floods, malformed/binary/Close frames, write
 backpressure, session replay conflicts, repeated disconnect cleanup,
 atomic DOM updates, event ID validation, and revision rollover protection.
 Three local Node 22.16.0 executions passed 119/119; the code remains an
-independent reference and no native Oreslang compiler or browser Chromium
+independent reference and no native AttoLang compiler or browser Chromium
 end-to-end pass is claimed. See `docs/HARDENING_E2E.md` for detailed limits.
 
 ## 2026-11-01 E2E security extension (156 tests)
@@ -140,7 +140,7 @@ real TCP/WebSocket E2E checks. Browser WebSocket negotiation is verified before
 join; early/unsolicited ACKs cannot remove queued events; query parameters are
 forbidden on the first-party socket URL; and void-element DOM patches are
 rejected atomically. Three clean Node.js 22.16.0 runs passed **156/156** each.
-This is not native Oreslang execution or Chromium browser evidence. See
+This is not native AttoLang execution or Chromium browser evidence. See
 `docs/HARDENING_156.md` for the test cases, threat model and release gates.
 
 ## November 1, 2026 — assembly deadlines and per-view admission
@@ -150,7 +150,7 @@ assembly deadline (configurable and independent of idle timeout), immediate
 actor unsubscribe on gateway shutdown, and a bounded per-view subscriber cap.
 Run `npm test` for the 183-test reference suite and see
 `docs/HARDENING_183.md` for limits, adversarial cases and the native CI gate.
-These tests do not certify a native Oreslang WebSocket runtime.
+These tests do not certify a native AttoLang WebSocket runtime.
 
 ## Wire conformance extension (41 vectors)
 
@@ -171,7 +171,7 @@ to transmit another byte; see `tests/deadline-and-lifecycle.test.mjs`.
 
 See `docs/LIVEVIEW_PARITY_GATES_217.md`: exact WebSocket protocol offer
 validation, required application-frame vocabulary, and 217 local Node tests.
-This is **host-reference-only**; no Oreslang guest compiler or all-backend
+This is **host-reference-only**; no AttoLang guest compiler or all-backend
 LiveView execution has been attested.
 
 ## 2026-11-01 portable event replay hardening (239 host tests)
