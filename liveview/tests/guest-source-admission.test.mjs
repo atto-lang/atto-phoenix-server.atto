@@ -6,7 +6,8 @@ import {fileURLToPath} from 'node:url';
 const source=readFileSync(new URL('../guest/counter_live.atto',import.meta.url),'utf8');
 const admission=readFileSync(new URL('../guest/README.md',import.meta.url),'utf8');
 test('CounterLive target has a typed actor and only sealed state access',()=>{
-  assert.match(source,/define actor CounterLive as/);
+  assert.match(source,/define enum Increment as/);
+  assert.match(source,/define actor CounterLive receives Increment as/);
   assert.match(source,/receive\(ActorMail<Increment> message\) -> void ::/);
   assert.match(source,/handle_state\(critical-write/);
   assert.match(source,/handle_state\(critical-read/);
