@@ -1,4 +1,4 @@
-// Local-only executable host reference. NOT native Oreslang and never public-bind.
+// Local-only executable host reference. NOT native AttoLang and never public-bind.
 import http from 'node:http';
 import {randomBytes,timingSafeEqual} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
@@ -6,7 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {installReferenceGateway} from './ws-gateway.mjs';
 import {LiveViewSession} from './liveview-core.mjs';
 const assetRoot = new URL('../web/', import.meta.url);
-const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oreslang LiveView reference</title></head><body><h1>Oreslang LiveView – reference only</h1><p>Node WebSocket harness; not native Oreslang execution.</p><main id="root" data-ores-live-root data-ores-view-id="counter" aria-live="polite"></main><script type="module" src="/web/demo-entry.mjs"></script></body></html>`;
+const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AttoLang LiveView reference</title></head><body><h1>AttoLang LiveView – reference only</h1><p>Node WebSocket harness; not native AttoLang execution.</p><main id="root" data-ores-live-root data-ores-view-id="counter" aria-live="polite"></main><script type="module" src="/web/demo-entry.mjs"></script></body></html>`;
 export async function launchReferenceDemo({port=0}={}) {
   const sessionId=randomBytes(24).toString('hex'),csrfToken=randomBytes(24).toString('hex');
   const cookie=`ores_session=${sessionId}`;
